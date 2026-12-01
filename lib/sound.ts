@@ -29,7 +29,7 @@ export const sound = {
   get muted() { return muted; },
   /** `base`: where the music lives without its ending; uses AAC (.m4a), supported across modern browsers and iOS. */
   init(base = '') { muted = false; try { localStorage.removeItem('sound'); } catch { /* private window */ } // sound is on at every visit (a choice from an earlier visit is cleared)
-    musicUrl = base ? `${base}.m4a` : ''; },
+    musicUrl = base ? `${base}.m4a?v=2` : ''; },
   setMuted(off: boolean) { muted = off; if (ctx && master) master.gain.setTargetAtTime(off ? 0 : 1, ctx.currentTime, 0.15); },
   /** Start the background music (looping, fading in). Call from a click, or the browser will refuse. */
   startAmbient() {
